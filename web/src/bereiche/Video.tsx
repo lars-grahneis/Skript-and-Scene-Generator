@@ -58,7 +58,7 @@ function AvatarWahl({ schluesselDa }: { schluesselDa: boolean }) {
   return (
     <>
       <div className="avatarwahl">
-        {avatar?.vorschaubild && /^https:\/\//.test(avatar.vorschaubild) && <img src={avatar.vorschaubild} alt="" referrerPolicy="no-referrer" />}
+        {avatar?.vorschaubild && /^https:\/\//.test(avatar.vorschaubild) && <img src={avatar.vorschaubild} alt="" referrerPolicy="no-referrer" key={avatar.id} onError={(e) => { e.currentTarget.hidden = true; }} />}
         <div className="feld">
           <label htmlFor="avatar">Avatar</label>
           <select id="avatar" data-testid="avatar" value={avatarId} disabled={!schluesselDa} onChange={(e) => {

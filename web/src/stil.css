@@ -55,6 +55,7 @@ img, video { max-width: 100%; display: block; }
 :focus-visible { outline: 3px solid var(--eosin); outline-offset: 2px; }
 main:focus, .ki:focus { outline: none; }
 .mono { font-family: var(--mono); font-size: .8em; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sprungmarke { position: absolute; left: 1rem; top: -4rem; z-index: 30; padding: .5rem 1rem; background: var(--eosin); color: var(--auf-akzent); }
 .sprungmarke:focus { top: .5rem; }

@@ -62,8 +62,7 @@ export function Zeitleiste({ aktiv, offen, onWahl }: { aktiv?: string | null; of
       naechster.focus();
     }
   };
-  const beschreibe = (s: Szene, i: number) =>
-    `Szene ${i + 1}, ${s.art === "avatar" ? "Avatar" : "Bild"}, ab ${zeitmarke(starts[i] ?? 0)}, ${szenenDauer(s, sprache)} Sekunden${s.einblendung ? `, ${s.einblendung}` : ""}${offen?.has(s.id) ? ", offener Punkt" : ""}`;
+  const zusatz = (s: Szene, i: number) => `ab ${zeitmarke(starts[i] ?? 0)}, ${szenenDauer(s, sprache)} Sekunden${offen?.has(s.id) ? ", offener Punkt" : ""}`;
 
   return (
     <section className="schnitt" aria-label="Zeitleiste">
@@ -94,12 +93,13 @@ export function Zeitleiste({ aktiv, offen, onWahl }: { aktiv?: string | null; of
             {szenen.map((s, i) => (
               <button
                 key={s.id} type="button" className={`clip ${s.art}`} data-clip={s.id} data-offen={offen?.has(s.id) || undefined}
-                aria-current={s.id === aktiv || undefined} aria-label={beschreibe(s, i)} title={beschreibe(s, i)}
+                aria-current={s.id === aktiv || undefined} title={`Szene ${i + 1}, ${zusatz(s, i)}`}
                 style={lage(starts[i] ?? 0, szenenDauer(s, sprache))} onClick={() => onWahl(s.id)}
               >
-                <span className="clip-bild"><b className="mono">{i + 1}</b><span>{s.art === "bild" ? "Bild" : "Avatar"}</span></span>
+                <span className="clip-bild"><b className="mono"><span className="nur-vorlesen">Szene </span>{i + 1}</b> <span>{s.art === "bild" ? "Bild" : "Avatar"}</span></span>
                 <span className="clip-ton"><Wortspur text={s.sprechtext} /></span>
                 <span className="clip-text">{s.einblendung}</span>
+                <span className="nur-vorlesen">, {zusatz(s, i)}</span>
               </button>
             ))}
             {aktiverStart !== undefined && <span className="abspielkopf" style={{ left: aktiverStart * pixel }} aria-hidden="true" />}
