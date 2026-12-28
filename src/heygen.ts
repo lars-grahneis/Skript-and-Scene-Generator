@@ -112,7 +112,12 @@ export async function voices(lang: string) {
   }
   return [...(await get(true)), ...(await get(false))];
 }
-async function payload(p: Project, f: Format, way: Render["weg"]) {
+function payload(
+  p: Project,
+  f: Format,
+  way: Render["weg"],
+  professional: boolean,
+) {
   const { avatarId: avatar_id, stimmeId: voice_id } = p.heygen;
   if (!avatar_id.trim() || !voice_id.trim())
     fail(422, "avatar_fehlt", "Avatar und Stimme auswählen.");
@@ -135,9 +140,6 @@ async function payload(p: Project, f: Format, way: Render["weg"]) {
     )
   )
     limit();
-  const professional =
-    (await voices(p.thema.sprache)).find((v) => v.id === voice_id)?.modus ===
-    "professional";
   const voice_settings = {
     engine_settings: {
       engine_type: "heygen_voice",
@@ -165,7 +167,10 @@ async function payload(p: Project, f: Format, way: Render["weg"]) {
     }),
   };
 }
-const confirmations = new Map<string, string>();
+const confirmations = new Map<
+  string,
+  { digest: string; professional: boolean }
+>();
 const active = new Set<string>();
 const snapshot = (p: Project, r: Render) =>
   join(folder(p.id), r.id + ".request");
@@ -190,7 +195,21 @@ export async function prepare(
     if (!expected) conflict();
     confirmations.delete(token);
   }
-  const anfrage = await payload(p, f, weg);
+  // Rebuild with the preview's voice settings before making any network request.
+  const professional =
+    expected?.professional ??
+    (weg === "studio" &&
+      !!p.heygen.stimmeId.trim() &&
+      !!p.heygen.avatarId.trim() &&
+      (await voices(p.thema.sprache)).find((v) => v.id === p.heygen.stimmeId)
+        ?.modus === "professional");
+  let anfrage;
+  try {
+    anfrage = payload(p, f, weg, professional);
+  } catch (error) {
+    if (send) conflict();
+    throw error;
+  }
   current(p);
   const sekunden = p.fassungen[f].szenen.reduce(
     (sum, s) => sum + seconds(s, p.thema.sprache),
@@ -204,10 +223,10 @@ export async function prepare(
   const digest = JSON.stringify([p.id, f, weg, anfrage, sekunden, kostenUsd]);
   if (!send) {
     const bestaetigung = crypto.randomUUID();
-    confirmations.set(bestaetigung, digest);
+    confirmations.set(bestaetigung, { digest, professional });
     return { anfrage, sekunden, kostenUsd, bestaetigung };
   }
-  if (expected !== digest) conflict();
+  if (expected?.digest !== digest) conflict();
   if (anfrage.scenes)
     for (const s of anfrage.scenes) {
       if (!("source" in s)) continue;
@@ -292,13 +311,11 @@ async function download(p: Project, url: string, file: string) {
   if (!res.ok)
     fail(502, "download", "Download fehlgeschlagen. Status erneut abrufen.");
   const bytes = Buffer.from(await res.arrayBuffer());
-  if (!existsProject(p)) missing();
+  read(p.id);
   atomic(join(folder(p.id), file), bytes);
   return file;
 }
-function existsProject(p: Project) {
-  return read(p.id).id === p.id;
-}
+
 export async function refresh(p: Project, id: string, retry: boolean) {
   const r = p.renders.find((x) => x.id === id) ?? missing();
   if (retry) {
@@ -323,7 +340,11 @@ export async function refresh(p: Project, id: string, retry: boolean) {
     const path = r.videoId
       ? "videos/" + encodeURIComponent(r.videoId)
       : "video-agents/" + encodeURIComponent(String(r.sessionId));
-    const { data } = await request(path);
+    const { data } = await request(path).catch((error) => {
+      if (error instanceof Problem && error.code === "heygen_fehler")
+        return { data: { status: "failed", failure_message: error.message } };
+      throw error;
+    });
     if (["failed", "waiting_for_input"].includes(data.status)) {
       r.status = "fehlgeschlagen";
       r.fehler =

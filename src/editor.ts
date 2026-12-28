@@ -7,9 +7,11 @@ export const uid = () => crypto.randomUUID();
 export const media = (p: Project, file: string) =>
   demo ? "./medien/" + file : "/api/projekte/" + p.id + "/medien/" + file;
 export const errorText = (e: unknown) =>
-  e instanceof Error
-    ? e.message
-    : "Vorgang fehlgeschlagen. Bitte erneut versuchen.";
+  e instanceof TypeError
+    ? "Verbindung prüfen und erneut versuchen."
+    : e instanceof Error
+      ? e.message
+      : "Vorgang fehlgeschlagen. Bitte erneut versuchen.";
 export async function api<T>(
   path: string,
   method = "GET",

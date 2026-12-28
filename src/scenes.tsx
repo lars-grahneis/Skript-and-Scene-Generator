@@ -38,7 +38,15 @@ export function Track({ ed }: { ed: Editor }) {
         </span>
       </div>
       <div {...test("zeitleiste")} className="scroll">
-        <div style={{ minWidth: Math.max(duration * 3, 500) }}>
+        <div
+          style={{
+            minWidth: Math.max(
+              duration * 3,
+              500,
+              (duration * 30) / Math.min(...times.filter((t) => t > 0)),
+            ),
+          }}
+        >
           <div className="ruler">
             {Array.from({ length: ticks }, (_, i) => (
               <span key={i} style={{ left: (100 * i * 30) / duration + "%" }}>
@@ -59,7 +67,7 @@ export function Track({ ed }: { ed: Editor }) {
                 }}
                 onClick={() => jump("scene-" + s.id)}
                 title={s.einblendung + " · " + times[i] + " s"}
-                aria-label={"Szene " + (i + 1)}
+                aria-label={"Szene " + String(i + 1).padStart(2, "0")}
               >
                 <b>{String(i + 1).padStart(2, "0")}</b>
                 <svg

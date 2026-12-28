@@ -19,7 +19,7 @@ export const source = z.object({
   art: z.enum(["leitlinie", "artikel", "buch", "web", "sonstige"]),
   registernummer: text,
   stand: text,
-  url: z.union([z.literal(""), z.httpUrl()]),
+  url: z.union([z.literal(""), z.httpUrl().regex(/^https?:\/\//i)]),
 });
 export const section = z.object({
   typ: z.enum([

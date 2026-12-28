@@ -102,3 +102,17 @@ test("CLI sandbox, timeout, malformed output and trust boundaries", async () => 
   assert.equal(added.geprueft, false);
   assert.notEqual(added.id, p.quellen[0].id);
 });
+test("A changed payload invalidates a preview without contacting HeyGen", async () => {
+  const p = await freigeben(app, await demoProjekt(app));
+  const v = await vorschau(app, p);
+  p.thema.titel = "Changed title";
+  await speichern(app, p);
+  const before = app.heygen.zustand.anfragen.length;
+  const res = await app.api(
+    "POST",
+    "/api/projekte/" + p.id + "/heygen/render",
+    { weg: "studio", bestaetigung: v.json.bestaetigung },
+  );
+  assert.equal(res.status, 409);
+  assert.equal(app.heygen.zustand.anfragen.length, before);
+});
