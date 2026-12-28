@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-ki-vertrauen",
+  "revision": 1,
+  "erstelltAm": "2026-12-25T12:00:00.000Z",
+  "aktualisiertAm": "2026-12-25T12:00:00.000Z",
+  "thema": {
+    "titel": "95 % Genauigkeit: Kann ich dieser KI trauen?",
+    "zielgruppe": "Medizinstudierende im klinischen Abschnitt",
+    "lernziel": "Nach diesem Video kannst du aus Sensitivität, Spezifität und Prävalenz abschätzen, wie weit du einem auffälligen KI-Befund trauen darfst.",
+    "sprache": "de",
+    "notizen": "Nachrechenbares Beispiel mit natürlichen Häufigkeiten. Keine Formeln im Sprechtext.",
+    "zielminuten": 5
+  },
+  "quellen": [
+    {
+      "id": "q1",
+      "titel": "Diagnostic tests. 1: Sensitivity and specificity (Altman, Bland; BMJ 1994;308:1552)",
+      "art": "artikel",
+      "registernummer": "DOI 10.1136/bmj.308.6943.1552",
+      "stand": "1994-06",
+      "url": "https://doi.org/10.1136/bmj.308.6943.1552",
+      "geprueft": false
+    },
+    {
+      "id": "q2",
+      "titel": "Diagnostic tests 2: Predictive values (Altman, Bland; BMJ 1994;309:102)",
+      "art": "artikel",
+      "registernummer": "DOI 10.1136/bmj.309.6947.102",
+      "stand": "1994-07",
+      "url": "https://doi.org/10.1136/bmj.309.6947.102",
+      "geprueft": false
+    },
+    {
+      "id": "q3",
+      "titel": "Artificial intelligence in digital pathology: a systematic review and meta-analysis of diagnostic test accuracy (McGenity et al.; npj Digital Medicine 2024;7:114)",
+      "art": "artikel",
+      "registernummer": "DOI 10.1038/s41746-024-01106-8",
+      "stand": "2024-05",
+      "url": "https://doi.org/10.1038/s41746-024-01106-8",
+      "geprueft": false
+    },
+    {
+      "id": "q4",
+      "titel": "The STARD-AI reporting guideline for diagnostic accuracy studies using artificial intelligence (Sounderajah et al.; Nature Medicine 2025;31:3283–3289; Korrektur 2026)",
+      "art": "leitlinie",
+      "registernummer": "DOI 10.1038/s41591-025-03953-8",
+      "stand": "2025-09",
+      "url": "https://doi.org/10.1038/s41591-025-03953-8",
+      "geprueft": false
+    }
+  ],
+  "skript": {
+    "abschnitte": [
+      {
+        "id": "a1",
+        "typ": "lernziel",
+        "text": "Nach diesem Video kannst du aus Sensitivität, Spezifität und Prävalenz abschätzen, wie weit du einem auffälligen KI-Befund trauen darfst."
+      },
+      {
+        "id": "a2",
+        "typ": "einstieg",
+        "text": "Eine KI erkennt Tumoren mit 95 Prozent Genauigkeit. Klingt gut, oder? Ich zeige dir ein Programm, das diese Zahl ebenfalls erreicht und trotzdem keinen einzigen Tumor findet. Danach kannst du beurteilen, ob du einem auffälligen KI-Befund trauen darfst.\n\nStell dir hundert Gewebeschnitte vor. Fünf davon enthalten einen Tumor. Mein Programm schaut sich nichts an und sagt immer: kein Tumor. Bei 95 Schnitten liegt es richtig. Das sind 95 Prozent Genauigkeit. Alle fünf Tumoren hat es übersehen."
+      },
+      {
+        "id": "a3",
+        "typ": "kernkonzept",
+        "text": "Genauigkeit allein sagt also wenig. Du brauchst zwei andere Zahlen. Die Sensitivität sagt dir, wie viele der Kranken der Test erkennt. Die Spezifität sagt dir, wie viele der Gesunden er richtig als unauffällig einordnet. Mein Programm hat eine Sensitivität von null und eine Spezifität von hundert Prozent.\n\nBeide Zahlen gehen vom wahren Zustand aus. In der Klinik stehst du aber auf der anderen Seite. Du kennst nur das Ergebnis und fragst dich: Dieser Schnitt ist auffällig, liegt wirklich ein Tumor vor? Genau das beantwortet der positive Vorhersagewert. Und der hängt davon ab, wie häufig die Krankheit bei deinen Patienten ist. Diese Häufigkeit heißt Prävalenz."
+      },
+      {
+        "id": "a4",
+        "typ": "klinikbezug",
+        "text": "Rechnen wir das durch. Unsere KI hat jetzt eine Sensitivität von 95 Prozent und eine Spezifität von 95 Prozent. Wir setzen sie in einem Screening mit zehntausend Schnitten ein. Ein Prozent davon enthält einen Tumor, also hundert.\n\nVon den hundert Tumoren erkennt die KI 95. Fünf übersieht sie. Es bleiben 9.900 Schnitte ohne Tumor. Fünf Prozent davon meldet sie fälschlich als auffällig, das sind 495. Insgesamt schlägt sie also 590 Mal Alarm. Nur 95 dieser Alarme sind echt. Das sind rund 16 Prozent, also etwa jeder sechste.\n\nEr steigt deutlich. Von zweitausend Tumoren erkennt die KI 1.900. Bei achttausend Schnitten ohne Tumor gibt es vierhundert Fehlalarme. Jetzt sind rund 83 Prozent der Alarme echt. An der KI hat sich nichts geändert. Geändert hat sich nur, bei wem wir sie einsetzen.\n\nEine Einschränkung gehört dazu. Ich habe so gerechnet, als blieben Sensitivität und Spezifität überall gleich. In der Praxis muss das nicht stimmen. Andere Patienten, eine andere Färbung oder ein anderer Scanner können beide Werte verändern. Deshalb brauchst du Daten, die zu deiner Klinik passen.\n\nWie gut sind die vorhandenen Studien? Eine Übersichtsarbeit aus dem Jahr 2024 hat hundert Studien zu KI an digitalen Gewebeschnitten ausgewertet. Die mittlere Sensitivität lag bei gut 96 Prozent, die mittlere Spezifität bei gut 93 Prozent. Aber 99 Prozent der Studien hatten in mindestens einem Bereich ein hohes oder unklares Verzerrungsrisiko oder Bedenken zur Übertragbarkeit."
+      },
+      {
+        "id": "a5",
+        "typ": "abruffrage",
+        "text": "Jetzt du. Wir nehmen genau dieselbe KI. Diesmal hat aber jeder fünfte Schnitt einen Tumor, etwa weil die Patienten bereits wegen eines Verdachts kommen. Steigt der positive Vorhersagewert, sinkt er oder bleibt er gleich? Halte das Video kurz an und überlege."
+      },
+      {
+        "id": "a6",
+        "typ": "fehler",
+        "text": "Drei Fehler sind dabei typisch. Erstens: Genauigkeit wird mit Verlässlichkeit gleichgesetzt. Zweitens: Die Sensitivität wird mit dem positiven Vorhersagewert verwechselt. Drittens: Zahlen aus einer Studie werden ungeprüft auf die eigene Klinik übertragen."
+      },
+      {
+        "id": "a7",
+        "typ": "fazit",
+        "text": "Wenn dir also jemand eine KI mit 95 Prozent Genauigkeit vorstellt, stell vier Fragen. Wie hoch sind Sensitivität und Spezifität? Wie häufig war die Krankheit in den Testdaten? Wurde mit Daten aus anderen Kliniken geprüft? Und womit wurde verglichen, also was galt als richtige Diagnose? Für solche Studien gibt es mit STARD-AI eine eigene Berichtsleitlinie. Sie hilft dir, fehlende Angaben zu erkennen.\n\nMerk dir diesen Satz: Ein auffälliger Befund ist nur so viel wert, wie es Sensitivität, Spezifität und Prävalenz zusammen hergeben. Frag deshalb nie nur nach der Genauigkeit. Frag immer auch, bei wem getestet wurde."
+      }
+    ]
+  },
+  "aussagen": [
+    {
+      "id": "f1",
+      "text": "Ein Verfahren, das bei 5 von 100 Schnitten mit Tumor immer „kein Tumor“ ausgibt, erreicht 95 % Genauigkeit bei einer Sensitivität von 0 % und einer Spezifität von 100 %.",
+      "quellenIds": [
+        "q1"
+      ],
+      "geprueft": false
+    },
+    {
+      "id": "f2",
+      "text": "Die Sensitivität ist der Anteil der Kranken, die der Test erkennt; die Spezifität ist der Anteil der Gesunden, die er richtig als unauffällig einordnet.",
+      "quellenIds": [
+        "q1"
+      ],
+      "geprueft": false
+    },
+    {
+      "id": "f3",
+      "text": "Der positive Vorhersagewert ist der Anteil der auffälligen Ergebnisse, bei denen die Krankheit tatsächlich vorliegt, und hängt von der Prävalenz ab.",
+      "quellenIds": [
+        "q2"
+      ],
+      "geprueft": false
+    },
+    {
+      "id": "f4",
+      "text": "Bei 10.000 Schnitten, 1 % Prävalenz sowie je 95 % Sensitivität und Spezifität gibt es 95 richtige und 495 falsche Alarme; der positive Vorhersagewert beträgt 16,1 %.",
+      "quellenIds": [
+        "q2"
+      ],
+      "geprueft": false
+    },
+    {
+      "id": "f5",
+      "text": "Bei 10.000 Schnitten, 20 % Prävalenz und gleicher Testgüte gibt es 1.900 richtige und 400 falsche Alarme; der positive Vorhersagewert beträgt 82,6 %.",
+      "quellenIds": [
+        "q2"
+      ],
+      "geprueft": false
+    },
+    {
+      "id": "f6",
+      "text": "Eine Metaanalyse von 2024 schloss 100 Studien zu KI an digitalen Gewebeschnitten ein, 48 davon in die Metaanalyse; mittlere Sensitivität 96,3 %, mittlere Spezifität 93,3 %.",
+      "quellenIds": [
+        "q3"
+      ],
+      "geprueft": false
+    },
+    {
+      "id": "f7",
+      "text": "In dieser Arbeit hatten 99 % der Studien in mindestens einem Bereich ein hohes oder unklares Verzerrungsrisiko oder Bedenken zur Übertragbarkeit.",
+      "quellenIds": [
+        "q3"
+      ],
+      "geprueft": false
+    },
+    {
+      "id": "f8",
+      "text": "STARD-AI ist eine Berichtsleitlinie für Studien zur diagnostischen Genauigkeit von KI und ergänzt STARD 2015 um 18 neue oder geänderte Punkte.",
+      "quellenIds": [
+        "q4"
+      ],
+      "geprueft": false
+    }
+  ],
+  "fassungen": {
+    "youtube": {
+      "szenen": [
+        {
+          "id": "y01",
+          "art": "avatar",
+          "sprechtext": "Eine KI erkennt Tumoren mit 95 Prozent Genauigkeit. Klingt gut, oder? Ich zeige dir ein Programm, das diese Zahl ebenfalls erreicht und trotzdem keinen einzigen Tumor findet. Danach kannst du beurteilen, ob du einem auffälligen KI-Befund trauen darfst.",
+          "regie": "Ruhiger Einstieg, direkter Blick, kurze Pause nach der Frage.",
+          "bildidee": "Avatar vor dunklem Hintergrund.",
+          "einblendung": "95 % Genauigkeit",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "y02",
+          "art": "avatar",
+          "sprechtext": "Stell dir hundert Gewebeschnitte vor. Fünf davon enthalten einen Tumor. Mein Programm schaut sich nichts an und sagt immer: kein Tumor. Bei 95 Schnitten liegt es richtig. Das sind 95 Prozent Genauigkeit. Alle fünf Tumoren hat es übersehen.",
+          "regie": "Sachlich erzählen, vor dem letzten Satz kurz warten.",
+          "bildidee": "Hundert Kästchen, fünf davon hervorgehoben.",
+          "einblendung": "95 von 100 richtig, 5 von 5 Tumoren übersehen",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "y03",
+          "art": "avatar",
+          "sprechtext": "Genauigkeit allein sagt also wenig. Du brauchst zwei andere Zahlen. Die Sensitivität sagt dir, wie viele der Kranken der Test erkennt. Die Spezifität sagt dir, wie viele der Gesunden er richtig als unauffällig einordnet. Mein Programm hat eine Sensitivität von null und eine Spezifität von hundert Prozent.",
+          "regie": "Beide Begriffe deutlich voneinander absetzen.",
+          "bildidee": "Zwei Begriffe nebeneinander mit kurzer Erklärung.",
+          "einblendung": "Sensitivität: Kranke erkannt · Spezifität: Gesunde richtig unauffällig",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "y04",
+          "art": "avatar",
+          "sprechtext": "Beide Zahlen gehen vom wahren Zustand aus. In der Klinik stehst du aber auf der anderen Seite. Du kennst nur das Ergebnis und fragst dich: Dieser Schnitt ist auffällig, liegt wirklich ein Tumor vor? Genau das beantwortet der positive Vorhersagewert. Und der hängt davon ab, wie häufig die Krankheit bei deinen Patienten ist. Diese Häufigkeit heißt Prävalenz.",
+          "regie": "Bei der Frage den Kopf leicht neigen, Prävalenz betonen.",
+          "bildidee": "Pfeil vom Testergebnis zur Diagnose.",
+          "einblendung": "Positiver Vorhersagewert",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "y05",
+          "art": "avatar",
+          "sprechtext": "Rechnen wir das durch. Unsere KI hat jetzt eine Sensitivität von 95 Prozent und eine Spezifität von 95 Prozent. Wir setzen sie in einem Screening mit zehntausend Schnitten ein. Ein Prozent davon enthält einen Tumor, also hundert.",
+          "regie": "Etwas langsamer sprechen, die Zahlen einzeln nennen.",
+          "bildidee": "Zahlen erscheinen nacheinander.",
+          "einblendung": "10.000 Schnitte, 100 mit Tumor",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "y06",
+          "art": "bild",
+          "sprechtext": "Von den hundert Tumoren erkennt die KI 95. Fünf übersieht sie. Es bleiben 9.900 Schnitte ohne Tumor. Fünf Prozent davon meldet sie fälschlich als auffällig, das sind 495. Insgesamt schlägt sie also 590 Mal Alarm. Nur 95 dieser Alarme sind echt. Das sind rund 16 Prozent, also etwa jeder sechste.",
+          "regie": "Ruhig durch das Bild führen.",
+          "bildidee": "Schema: Aufteilung von 10.000 Schnitten bei 1 % Prävalenz.",
+          "einblendung": "Positiver Vorhersagewert: 16 %",
+          "standdauer": 5,
+          "bild": {
+            "datei": "schema-praevalenz-1.png",
+            "herkunft": "schema",
+            "kiErzeugt": true,
+            "quelle": "Eigene Darstellung, berechnet aus Prävalenz, Sensitivität und Spezifität",
+            "anonymisiert": false,
+            "rechteGeklaert": true
+          }
+        },
+        {
+          "id": "y07",
+          "art": "avatar",
+          "sprechtext": "Jetzt du. Wir nehmen genau dieselbe KI. Diesmal hat aber jeder fünfte Schnitt einen Tumor, etwa weil die Patienten bereits wegen eines Verdachts kommen. Steigt der positive Vorhersagewert, sinkt er oder bleibt er gleich? Halte das Video kurz an und überlege.",
+          "regie": "Auffordernd, danach drei Sekunden still in die Kamera schauen.",
+          "bildidee": "Die Frage steht groß im Bild.",
+          "einblendung": "Steigt, sinkt oder bleibt gleich?",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "y08",
+          "art": "bild",
+          "sprechtext": "Er steigt deutlich. Von zweitausend Tumoren erkennt die KI 1.900. Bei achttausend Schnitten ohne Tumor gibt es vierhundert Fehlalarme. Jetzt sind rund 83 Prozent der Alarme echt. An der KI hat sich nichts geändert. Geändert hat sich nur, bei wem wir sie einsetzen.",
+          "regie": "Die letzten beiden Sätze betonen.",
+          "bildidee": "Schema: Aufteilung von 10.000 Schnitten bei 20 % Prävalenz.",
+          "einblendung": "Positiver Vorhersagewert: 83 %",
+          "standdauer": 5,
+          "bild": {
+            "datei": "schema-praevalenz-20.png",
+            "herkunft": "schema",
+            "kiErzeugt": true,
+            "quelle": "Eigene Darstellung, berechnet aus Prävalenz, Sensitivität und Spezifität",
+            "anonymisiert": false,
+            "rechteGeklaert": true
+          }
+        },
+        {
+          "id": "y09",
+          "art": "avatar",
+          "sprechtext": "Eine Einschränkung gehört dazu. Ich habe so gerechnet, als blieben Sensitivität und Spezifität überall gleich. In der Praxis muss das nicht stimmen. Andere Patienten, eine andere Färbung oder ein anderer Scanner können beide Werte verändern. Deshalb brauchst du Daten, die zu deiner Klinik passen.",
+          "regie": "Offen und sachlich, kein Alarmton.",
+          "bildidee": "Drei Stichworte: Patienten, Färbung, Scanner.",
+          "einblendung": "Vereinfachung: gleiche Testgüte überall",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "y10",
+          "art": "avatar",
+          "sprechtext": "Wie gut sind die vorhandenen Studien? Eine Übersichtsarbeit aus dem Jahr 2024 hat hundert Studien zu KI an digitalen Gewebeschnitten ausgewertet. Die mittlere Sensitivität lag bei gut 96 Prozent, die mittlere Spezifität bei gut 93 Prozent. Aber 99 Prozent der Studien hatten in mindestens einem Bereich ein hohes oder unklares Verzerrungsrisiko oder Bedenken zur Übertragbarkeit.",
+          "regie": "Nach den guten Werten eine Pause, dann die Einschränkung.",
+          "bildidee": "Titel der Arbeit mit Jahr.",
+          "einblendung": "99 % mit Einschränkungen",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "y11",
+          "art": "avatar",
+          "sprechtext": "Drei Fehler sind dabei typisch. Erstens: Genauigkeit wird mit Verlässlichkeit gleichgesetzt. Zweitens: Die Sensitivität wird mit dem positiven Vorhersagewert verwechselt. Drittens: Zahlen aus einer Studie werden ungeprüft auf die eigene Klinik übertragen.",
+          "regie": "Mit den Fingern mitzählen.",
+          "bildidee": "Drei kurze Zeilen erscheinen nacheinander.",
+          "einblendung": "3 typische Fehler",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "y12",
+          "art": "avatar",
+          "sprechtext": "Wenn dir also jemand eine KI mit 95 Prozent Genauigkeit vorstellt, stell vier Fragen. Wie hoch sind Sensitivität und Spezifität? Wie häufig war die Krankheit in den Testdaten? Wurde mit Daten aus anderen Kliniken geprüft? Und womit wurde verglichen, also was galt als richtige Diagnose? Für solche Studien gibt es mit STARD-AI eine eigene Berichtsleitlinie. Sie hilft dir, fehlende Angaben zu erkennen.",
+          "regie": "Jede Frage mit kurzer Pause trennen.",
+          "bildidee": "Vier Fragen als Liste.",
+          "einblendung": "4 Fragen an jede KI",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "y13",
+          "art": "avatar",
+          "sprechtext": "Merk dir diesen Satz: Ein auffälliger Befund ist nur so viel wert, wie es Sensitivität, Spezifität und Prävalenz zusammen hergeben. Frag deshalb nie nur nach der Genauigkeit. Frag immer auch, bei wem getestet wurde.",
+          "regie": "Langsam, Blick in die Kamera, freundlich enden.",
+          "bildidee": "Merksatz groß im Bild.",
+          "einblendung": "Frag, bei wem getestet wurde",
+          "standdauer": 5,
+          "bild": null
+        }
+      ]
+    },
+    "linkedin": {
+      "szenen": [
+        {
+          "id": "l01",
+          "art": "avatar",
+          "sprechtext": "Eine KI meldet: Tumor. Sie hat eine Sensitivität und eine Spezifität von 95 Prozent. Wie sicher ist der Alarm? In einem Screening vielleicht nur zu 16 Prozent.",
+          "regie": "Direkt einsteigen, kurze Pause vor der Zahl.",
+          "bildidee": "Avatar nah, dunkler Hintergrund.",
+          "einblendung": "95 % gut, 16 % sicher?",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "l02",
+          "art": "avatar",
+          "sprechtext": "So kommt das zustande. Zehntausend Gewebeschnitte, hundert davon mit Tumor. Die KI erkennt 95. Bei den 9.900 Schnitten ohne Tumor schlägt sie aber 495 Mal falsch Alarm. Von 590 Alarmen sind also nur 95 echt.",
+          "regie": "Zahlen ruhig und einzeln sprechen.",
+          "bildidee": "Zahlen erscheinen nacheinander.",
+          "einblendung": "95 echte von 590 Alarmen",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "l03",
+          "art": "avatar",
+          "sprechtext": "Jetzt dieselbe KI bei Patienten, von denen jeder fünfte einen Tumor hat. Plötzlich sind rund 83 Prozent der Alarme echt. Die KI ist dieselbe. Geändert hat sich nur, wie häufig die Krankheit ist.",
+          "regie": "Den Gegensatz betonen.",
+          "bildidee": "Vergleich: 1 % und 20 % Prävalenz.",
+          "einblendung": "16 % → 83 %",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "l04",
+          "art": "avatar",
+          "sprechtext": "Wenn dir jemand eine KI mit 95 Prozent Genauigkeit vorstellt, frag nach drei Dingen: Sensitivität und Spezifität. Häufigkeit der Krankheit in den Testdaten. Und Prüfung mit Daten aus anderen Kliniken.",
+          "regie": "Mit den Fingern mitzählen.",
+          "bildidee": "Drei Fragen als Liste.",
+          "einblendung": "3 Fragen an jede KI",
+          "standdauer": 5,
+          "bild": null
+        },
+        {
+          "id": "l05",
+          "art": "avatar",
+          "sprechtext": "Frag also nie nur, wie genau eine KI ist. Frag immer auch, bei wem sie getestet wurde. Die ganze Rechnung findest du im langen Video.",
+          "regie": "Freundlich, kurzer Hinweis am Ende.",
+          "bildidee": "Merksatz groß im Bild.",
+          "einblendung": "Bei wem getestet?",
+          "standdauer": 5,
+          "bild": null
+        }
+      ]
+    }
+  },
+  "pruefung": {
+    "keinPatientenbezug": false,
+    "wortlautGelesen": false
+  },
+  "heygen": {
+    "avatarId": "",
+    "stimmeId": ""
+  },
+  "renders": [],
+  "lernlog": []
+}
