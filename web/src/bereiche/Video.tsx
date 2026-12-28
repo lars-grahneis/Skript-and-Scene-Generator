@@ -204,8 +204,8 @@ function RenderZeile({ render: r, aktiv }: { render: Render; aktiv: boolean }) {
         <span className="ende">{r.dauerEcht === null ? `geschätzt ${zeitmarke(r.dauerGeschaetzt)}` : `${zeitmarke(r.dauerEcht)}, geschätzt ${zeitmarke(r.dauerGeschaetzt)}`} · {preis(r.kostenGeschaetztUsd)}</span>
       </div>
       {r.fehler && <p className="fehlt">{r.fehler}</p>}
-      {fehler && <p className="fehlt" role="alert">{fehler}</p>}
-      {wartet && <p className="hinweis">Fragt alle 10 Sekunden nach, solange dieser Bereich offen ist. <button type="button" className="textknopf" disabled={laeuft} onClick={() => void tue(() => dienst.aktualisieren(projekt.id, r.id))}>Jetzt nachfragen</button></p>}
+      {fehler && <p className="fehlt" role="alert">{fehler} {wartet && <button type="button" className="textknopf" disabled={laeuft} onClick={() => void tue(() => dienst.aktualisieren(projekt.id, r.id))}>Erneut nachfragen</button>}</p>}
+      {wartet && !fehler && <p className="hinweis">Fragt alle 10 Sekunden nach, solange dieser Bereich offen ist.</p>}
       {r.status === "unklar" && (
         <div>
           <p>Schau zuerst in deinem HeyGen-Konto nach, ob das Video entsteht. „Erneut senden“ schickt denselben Auftrag mit demselben Schlüssel. HeyGen erkennt ihn innerhalb von 24 Stunden wieder und legt kein zweites Video an.</p>

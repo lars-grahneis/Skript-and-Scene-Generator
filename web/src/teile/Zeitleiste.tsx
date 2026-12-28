@@ -39,7 +39,13 @@ export function Zeitleiste({ aktiv, offen, onWahl }: { aktiv?: string | null; of
   }, []);
 
   useEffect(() => {
-    if (aktiv) rahmen.current?.querySelector(`[data-clip="${CSS.escape(aktiv)}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    // Nur die Leiste scrollen. scrollIntoView würde die ganze Seite bewegen, auch mitten in einem Klick.
+    const leiste = rahmen.current;
+    const clip = aktiv ? leiste?.querySelector<HTMLElement>(`[data-clip="${CSS.escape(aktiv)}"]`) : null;
+    if (!leiste || !clip) return;
+    const rechts = clip.offsetLeft + clip.offsetWidth;
+    if (clip.offsetLeft < leiste.scrollLeft) leiste.scrollLeft = clip.offsetLeft;
+    else if (rechts > leiste.scrollLeft + leiste.clientWidth) leiste.scrollLeft = rechts - leiste.clientWidth;
   }, [aktiv, format]);
 
   const ziel = ZIELBEREICH[format];

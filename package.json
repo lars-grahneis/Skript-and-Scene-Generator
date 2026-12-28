@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Vom Lehrthema zum geprüften Skript, Szenenplan und Avatar-Video",
+  "author": "Lars Grahneis",
   "license": "MIT",
   "type": "module",
   "engines": {

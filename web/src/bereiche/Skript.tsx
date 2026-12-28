@@ -69,7 +69,7 @@ export function Skript() {
   return (
     <>
       <h1>Skript</h1>
-      <p className="vorspann">Links der Text, rechts jede prüfbare Fachaussage mit ihrem Beleg. Beides lässt sich frei bearbeiten.</p>
+      <p className="vorspann">Der Text in Abschnitten, dazu jede prüfbare Fachaussage mit ihrem Beleg. Beides lässt sich frei bearbeiten.</p>
       <KiPanel ziel={{ aufgabe: "skript", format, szeneId: null }} wirkung={abschnitte.length || projekt.aussagen.length ? "Ersetzt das vorhandene Skript und alle Aussagen." : "Schreibt Abschnitte und Aussagen aus Thema und Quellen."} />
       <div className="spalten">
         <section aria-labelledby="abschnitte">
