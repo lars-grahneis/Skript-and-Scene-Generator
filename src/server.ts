@@ -215,11 +215,9 @@ const handle: ErrorRequestHandler = (error, _req, res, next) => {
     );
   else if (error.status === 404)
     problem = new Problem(404, "nicht_gefunden", "Datei fehlt.");
-  res
-    .status(problem.status)
-    .json({
-      fehler: { code: problem.code, nachricht: redact(problem.message) },
-    });
+  res.status(problem.status).json({
+    fehler: { code: problem.code, nachricht: redact(problem.message) },
+  });
 };
 app.use(handle);
 app.listen(port, "127.0.0.1", () =>
