@@ -1,7 +1,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { mkdir, open, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { bestaetigungenVerfallen, kiHistologieBleibt } from "../shared/bestaetigungen.ts";
+import { naechsterStand } from "../shared/bestaetigungen.ts";
 import { AppFehler, nichtGefunden } from "../shared/fehler.ts";
 import { BILDNAME, DATEINAME, neuesProjekt, pruefeProjekt } from "../shared/schema.ts";
 import type { Projekt, ProjektKurz, Thema } from "../shared/typen.ts";
@@ -126,13 +126,7 @@ export class Speicher {
       const alt = await this.lade(id);
       const roh = await aendern(alt);
       if (roh === alt) return alt;
-      const neu: Projekt = {
-        ...kiHistologieBleibt(alt, bestaetigungenVerfallen(alt, roh)),
-        id: alt.id,
-        erstelltAm: alt.erstelltAm,
-        revision: alt.revision + 1,
-        aktualisiertAm: new Date().toISOString(),
-      };
+      const neu = naechsterStand(alt, roh);
       await this.schreibe(neu);
       await this.raeumeBilder(neu);
       return neu;

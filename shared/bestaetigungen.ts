@@ -47,3 +47,12 @@ export function kiHistologieBleibt(alt: Projekt, neu: Projekt): Projekt {
     fassungen: { youtube: { szenen: neu.fassungen.youtube.szenen.map(fest) }, linkedin: { szenen: neu.fassungen.linkedin.szenen.map(fest) } },
   };
 }
+
+/** Nächster gespeicherter Stand: Bestätigungen verfallen, feste Felder bleiben, die Revision steigt. */
+export const naechsterStand = (alt: Projekt, neu: Projekt, jetzt = new Date().toISOString()): Projekt => ({
+  ...kiHistologieBleibt(alt, bestaetigungenVerfallen(alt, neu)),
+  id: alt.id,
+  erstelltAm: alt.erstelltAm,
+  revision: alt.revision + 1,
+  aktualisiertAm: jetzt,
+});
