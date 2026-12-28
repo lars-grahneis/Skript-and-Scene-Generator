@@ -1,4 +1,5 @@
 import { z } from "zod";
+z.config({ jitless: true });
 const text = z.string(),
   flag = z.boolean(),
   id = text.min(1),
