@@ -1,0 +1,19 @@
+{
+  "app": "build/b",
+  "datum": "2026-12-28T13:41:39.474Z",
+  "primaer": {
+    "erfuellt": 42,
+    "von": 45,
+    "prozent": 93.3
+  },
+  "verdeckt": "63/66",
+  "offen": "27/27",
+  "fehlgeschlagen": {
+    "verdeckt": [
+      "R-41 Bildregeln und Beleg",
+      "R-85 Fehlendes Programm: Hinweis auf Zwischenablage",
+      "R-93 Demo: Prüfregeln reagieren, KI und HeyGen sind aus"
+    ],
+    "offen": []
+  }
+}

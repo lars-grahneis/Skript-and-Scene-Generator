@@ -1,0 +1,15 @@
+{
+  "app": "build/a",
+  "datum": "2026-12-28T13:41:27.440Z",
+  "primaer": {
+    "erfuellt": 45,
+    "von": 45,
+    "prozent": 100
+  },
+  "verdeckt": "66/66",
+  "offen": "27/27",
+  "fehlgeschlagen": {
+    "verdeckt": [],
+    "offen": []
+  }
+}
