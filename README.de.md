@@ -35,6 +35,19 @@ npm start
 
 Die [Prüfbefehle](README.md#demo-and-checks) benötigen für die vollständige Abnahme auch Python 3 und Playwright mit Chromium.
 
+## So ist die App entstanden
+
+Claude Code und Codex haben die App unabhängig voneinander nach derselben [Spezifikation](docs/SPEC.md) gebaut, ohne Eingriff. Die Entscheidungsregel stand vorher fest: zuerst verdeckte Abnahmetests, dann eine Blindbewertung.
+
+| | Claude Code | Codex |
+|---|---|---|
+| Verdeckt geprüfte Anforderungen, erste Abgabe | 45 von 45 | 42 von 45 |
+| Blindbewertung, höchstens 25 | 22 | 25 |
+
+Der Abstand in den verdeckten Tests lag unter der festgelegten Schwelle von 10 Prozentpunkten, und alle drei Fehlschläge gingen auf zu enge Tests zurück. Deshalb entschied die Blindbewertung. Weitergeführt wird die Fassung von Codex. Ein Lauf je Werkzeug und eine bewertende Person ergeben einen Fallvergleich. Welches Modell allgemein besser ist, zeigt er nicht.
+
+[Ergebnisse und Grenzen](docs/vergleich/ergebnisse.md) · [Protokoll](docs/vergleich/protokoll.md) · [Arbeitsablauf](docs/arbeitsablauf.md)
+
 Lars Grahneis, Assistenzarzt Pathologie, Universitätsklinikum des Saarlandes (UKS), Homburg
 
 Privates Projekt, kein Angebot des UKS.

@@ -39,10 +39,24 @@ npm run build
 npm run build:demo
 npm run test:integration
 npx playwright install chromium
+npm run test:browser
 node --test tests/acceptance/*.test.mjs
 ```
 
 The acceptance suite also needs Python 3. See the German guides for [avatar setup](docs/avatar-anlegen.md) and [publication](docs/erstes-video.md).
+
+## How this app was built
+
+Claude Code and Codex each built the app from the same [specification](docs/SPEC.md), without intervention. The decision rule was fixed in advance: hidden acceptance tests first, then a blinded rating.
+
+| | Claude Code | Codex |
+|---|---|---|
+| Hidden requirements met, first submission | 45 of 45 | 42 of 45 |
+| Blinded rating, maximum 25 | 22 | 25 |
+
+The gap in the hidden tests was below the preset threshold of 10 percentage points, and all three failures traced back to overly strict tests. The blinded rating therefore decided, and this repository continues with the Codex version. One run per tool and one rater make this a case comparison. It does not show which model is better in general.
+
+Details in German: [results and limitations](docs/vergleich/ergebnisse.md) · [protocol](docs/vergleich/protokoll.md) · [workflow](docs/arbeitsablauf.md)
 
 Lars Grahneis, Assistenzarzt Pathologie, Universitätsklinikum des Saarlandes (UKS), Homburg
 
