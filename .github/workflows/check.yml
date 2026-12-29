@@ -21,4 +21,5 @@ jobs:
       - run: npm run build:demo
       - run: npm run test:integration
       - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
       - run: node --test tests/acceptance/*.test.mjs
