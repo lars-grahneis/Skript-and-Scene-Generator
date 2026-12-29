@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import {
   ArrowUp,
   ArrowDown,
@@ -218,7 +219,26 @@ export function Scenes({ ed }: { ed: Editor }) {
   const list = p.fassungen[format].szenen;
   const [regen, set] = useState("");
   function move(i: number, to: number) {
-    edit(() => list.splice(to, 0, ...list.splice(i, 1)));
+    const card = document.getElementById("scene-" + list[i].id);
+    const button = document.activeElement;
+    const top = card?.getBoundingClientRect().top ?? 0;
+    flushSync(() => edit(() => list.splice(to, 0, ...list.splice(i, 1))));
+    if (!card) return;
+    // Keep the moved scene under the pointer instead of showing its neighbour.
+    window.scrollBy({
+      top: card.getBoundingClientRect().top - top,
+      behavior: "instant",
+    });
+    const enabled = card.querySelector<HTMLElement>(
+      ".tools button:not(:disabled)",
+    );
+    const next =
+      button instanceof HTMLButtonElement &&
+      card.contains(button) &&
+      !button.disabled
+        ? button
+        : enabled;
+    next?.focus({ preventScroll: true });
   }
   return (
     <>
