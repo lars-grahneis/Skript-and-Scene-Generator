@@ -8,7 +8,7 @@ Das Projekt hat zwei Teile: eine App für Lehrvideos mit Avatar und einen kontro
 |---|---|
 | Ziel und Grenzen klären | Entscheidungen zu Zielgruppe, Formaten, Datenschutz und Kosten |
 | Anforderungen nummerieren | [Spezifikation](SPEC.md) mit R-01 bis R-98 |
-| Arbeitsregeln festlegen | [`AGENTS.md`](../AGENTS.md), gleich für beide Werkzeuge |
+| Arbeitsregeln festlegen | [`AGENTS.md` der Bauphase](https://github.com/lars-grahneis/Skript-and-Scene-Generator/blob/b1bbad1/AGENTS.md), gleich für beide Werkzeuge |
 | Tests vor dem Bau schreiben | [offene Abnahmetests](../tests/acceptance/README.md) und [verdeckte Tests](vergleich/testliste.md) |
 | Tests selbst prüfen | Musterlösung und absichtlich eingebaute Fehler |
 | Regeln einfrieren | [Protokoll](vergleich/protokoll.md) mit Messgröße und Entscheidungsregel |

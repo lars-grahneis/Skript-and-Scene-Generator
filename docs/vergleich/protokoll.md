@@ -10,7 +10,7 @@ Die Regeln in Teil 1 wurden am 25.12.2026 festgelegt. Die Einstellungen und der 
 
 - Gleicher Startstand (`b1bbad1`), wortgleicher [Startprompt](startprompt.txt), beide frisch in der Cloud.
 - Denkstufe Medium und Standardgeschwindigkeit auf beiden Seiten, während des Laufs unverändert. Gleiche Namen bedeuten nicht gleichen Rechenaufwand.
-- [`AGENTS.md`](../../AGENTS.md) verbietet beiden, verbundene Dienste zu nutzen, andere Branches anzusehen und die Abnahmetests zu verändern. Das ist eine Regel und keine technische Sperre.
+- Die damalige [`AGENTS.md`](https://github.com/lars-grahneis/Skript-and-Scene-Generator/blob/b1bbad1/AGENTS.md) verbietet beiden, verbundene Dienste zu nutzen, andere Branches anzusehen und die Abnahmetests zu verändern. Das ist eine Regel und keine technische Sperre.
 - Erlaubt ist nur „Weiter“ nach einer Limitpause. Jede andere Nachricht zählt als Eingriff. Genehmigungen von Befehlen zählen nicht als Eingriff, werden aber notiert.
 - Abbruch nach drei Limitpausen. Dann zählt der erreichte Stand.
 
