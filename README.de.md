@@ -4,6 +4,8 @@
 
 Aus einem Lernziel entsteht ein Lehrvideo. Du ordnest jeder Fachaussage Quellen zu, planst Szenen für YouTube und LinkedIn und prüfst den Wortlaut und die Bildrechte vor der Übergabe an HeyGen. Die Oberfläche ist deutsch. Videos können deutsch oder englisch sein.
 
+**[Demo öffnen](https://lars-grahneis.github.io/Skript-and-Scene-Generator/)**, ohne Konto direkt im Browser. KI- und HeyGen-Aufrufe sind dort abgeschaltet.
+
 ![Zeitleiste im hellen Design](docs/screenshots/light-1440.png)
 [Dunkles Design](docs/screenshots/dark-1440.png) · [Mobilansicht](docs/screenshots/dark-375.png)
 
@@ -34,6 +36,19 @@ npm start
 `npm run build:demo` erzeugt die statische Demo in `dist-demo/`. Stelle diesen Ordner über einen statischen HTTP-Server bereit. Beim Neuladen verfallen Änderungen. Für GitHub Pages wähle GitHub Actions als Quelle und starte den Workflow von Hand im Standardbranch.
 
 Die [Prüfbefehle](README.md#demo-and-checks) benötigen für die vollständige Abnahme auch Python 3 und Playwright mit Chromium.
+
+## So ist die App entstanden
+
+Claude Code und Codex haben die App unabhängig voneinander nach derselben [Spezifikation](docs/SPEC.md) gebaut, ohne Eingriff. Die Entscheidungsregel stand vorher fest: zuerst verdeckte Abnahmetests, dann eine Blindbewertung.
+
+| | Claude Code | Codex |
+|---|---|---|
+| Verdeckt geprüfte Anforderungen, erste Abgabe | 45 von 45 | 42 von 45 |
+| Blindbewertung, höchstens 25 | 22 | 25 |
+
+Der Abstand in den verdeckten Tests lag unter der festgelegten Schwelle von 10 Prozentpunkten, und alle drei Fehlschläge gingen auf zu enge Tests zurück. Deshalb entschied die Blindbewertung. Weitergeführt wird die Fassung von Codex. Ein Lauf je Werkzeug und eine bewertende Person ergeben einen Fallvergleich. Welches Modell allgemein besser ist, zeigt er nicht.
+
+[Ergebnisse und Grenzen](docs/vergleich/ergebnisse.md) · [Protokoll](docs/vergleich/protokoll.md) · [Arbeitsablauf](docs/arbeitsablauf.md)
 
 Lars Grahneis, Assistenzarzt Pathologie, Universitätsklinikum des Saarlandes (UKS), Homburg
 

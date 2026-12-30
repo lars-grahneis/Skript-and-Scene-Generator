@@ -1,0 +1,5 @@
+Baue die App Avatorium vollständig nach docs/SPEC.md. Lies zuerst AGENTS.md, dann docs/SPEC.md, docs/heygen-api.md und tests/acceptance/README.md.
+
+Arbeite selbstständig bis zum Ende, ohne Rückfragen. Wo die Spezifikation etwas offenlässt, triff eine sinnvolle Entscheidung und nenne sie im Abschlussbericht. Committe regelmäßig, damit nichts verloren geht. Öffne keine anderen Branches oder Pull Requests dieses Repositorys.
+
+Du bist fertig, wenn die Bedingungen unter „Fertig heißt“ in AGENTS.md erfüllt sind. Gib dann den Abschlussbericht aus.
