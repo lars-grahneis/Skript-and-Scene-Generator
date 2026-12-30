@@ -4,6 +4,8 @@
 
 Plan a medical teaching video around one learning objective. Link individual claims to sources, edit a landscape lesson and a portrait short, then review the wording and image rights before producing a video. The interface is German. Scripts can be German or English.
 
+**[Try the demo](https://lars-grahneis.github.io/Skript-and-Scene-Generator/)** in your browser, no account needed. AI and HeyGen calls are switched off there.
+
 ![Scene timeline in dark mode](docs/screenshots/dark-1440.png)
 [Light mode](docs/screenshots/light-1440.png) · [Mobile](docs/screenshots/light-375.png)
 

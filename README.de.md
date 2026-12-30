@@ -4,6 +4,8 @@
 
 Aus einem Lernziel entsteht ein Lehrvideo. Du ordnest jeder Fachaussage Quellen zu, planst Szenen für YouTube und LinkedIn und prüfst den Wortlaut und die Bildrechte vor der Übergabe an HeyGen. Die Oberfläche ist deutsch. Videos können deutsch oder englisch sein.
 
+**[Demo öffnen](https://lars-grahneis.github.io/Skript-and-Scene-Generator/)**, ohne Konto direkt im Browser. KI- und HeyGen-Aufrufe sind dort abgeschaltet.
+
 ![Zeitleiste im hellen Design](docs/screenshots/light-1440.png)
 [Dunkles Design](docs/screenshots/dark-1440.png) · [Mobilansicht](docs/screenshots/dark-375.png)
 
